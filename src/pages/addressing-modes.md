@@ -13,7 +13,7 @@ CUPS has multiple addressing modes:
 | Register | R | 3 |  The value in a given register | `a` |
 | Register-absolute | X | 4 | The value at the address stored in the given register | `@a` |
 
-## Immediate addressing mode
+## Immediate addressing mode (1)
 
 ### Read
 
@@ -46,7 +46,7 @@ iinc some_label
 
 The above code stores the value 123 in a memory address labelled by the label `some_label`, and then increments that value by passing the label address to the `iinc` instruction. 
 
-## Absolute addressing mode
+## Absolute addressing mode (2)
 
 ### Read
 
@@ -89,7 +89,20 @@ data_start: 0 0 0
 
 After this code runs, the 3 memory addresses at the label `data_start` will contain `1 2 3`. The `mov` instructions write to the address contained at the memory address labelled by `offset`, which is incremented after each write by the `iinc` instruction.
 
-## Register addressing mode
+## Register addressing mode (3)
+
+Registers/flags are referred in memory to by their ID:
+
+| Register | ID |
+| --- | --- |
+| A | 1 |
+| B | 2 |
+| X | 3 |
+| Y | 4 |
+| PC | 5 |
+| ZR | 6 |
+| SR | 7 | 
+| IR | 8 |
 
 ### Read
 
@@ -107,7 +120,7 @@ Writing to a value with **Register** addressing mode writes a value to the assoc
 mov A 123 # stores the value 123 in the register A
 ```
 
-## Register-absolute addressing mode
+## Register-absolute addressing mode (4)
 
 ### Read
 
