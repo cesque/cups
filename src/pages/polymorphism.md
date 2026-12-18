@@ -40,7 +40,9 @@ iadd B 2 # integer add 2
 
 ## Types
 
+The underlying value of an entry within a stack is considered a "word" - a signed integer, of unimportant bit size (on modern hardware, almost certainly 64-bit).
+
 - **Stack** — the 'default' data type; data is treated as a stack of numbers.
-- **Integer** — first element of the data is treated as a single integer, all other elements ignored. Instructions which produce a new integer will create a single-element stack containing the value.
-- **String** — data is treated as a list of characters.
+- **Integer** — first element of the data is treated as a single integer, all other elements ignored. Instructions which produce a new integer will create a single-element stack containing the value. An empty list is equivalent to 0.
+- **String** — data is treated as a list of characters. An empty list is an empty string.
 - **Boolean** — first element of the data is treated as a boolean value, where 0 is false and any non-0 value is true. All other elements ignored. Instructions which produce a new boolean will create a single-element stack containing either 0 or 1.

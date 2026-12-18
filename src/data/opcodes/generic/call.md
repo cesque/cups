@@ -3,7 +3,7 @@ value: 4
 code: call
 name: Call
 category: generic
-description: Push PC+1 to call stack and jump to address A
+description: Push A to PC
 operands:
     - type: integer
       write: false

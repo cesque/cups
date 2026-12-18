@@ -3,7 +3,7 @@ value: 4
 code: imod
 name: Modulo
 category: integer
-description: Set A to B % C
+description: Set A to floor(B % C)
 operands:
     - type: integer
       write: true
