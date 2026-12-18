@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../layouts/Layout.astro'
+import CallSignature from '@/components/CallSignature.astro'
+
+const opcodes = (await getCollection('opcodes'))
+    .filter(opcode => opcode.data.category === 'global-stack')
+    .toSorted((a, b) => a.data.value - b.data.value)
+---
+
+<Layout>
+    <h1>Global Stack</h1>
+
+    <p>
+        The global stack is a type of special register which can only be accessed by the global stack instructions.
+    </p>
+
+    <p>
+        It has the distinction of being a stack which itself can contain stacks, unlike every other stack in the architecture which hold only words. Like all stacks in CUPS, the global stack is unbounded in length.
+    </p>
+
+    <p>
+        The global stack is available to external <a href="/opcodes/sys">sys</a> callers.
+    </p>
+
+    <h2>Instructions</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Call signature</th>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {
+                opcodes.map(opcode => (
+                    <tr>
+                        <th><a href={`/opcodes/${opcode.data.code}`}>{opcode.data.code.toUpperCase()}</a></th>
+                        <td><CallSignature opcode={opcode.data} /></td>
+                        <td>{opcode.data.name}</td>
+                        <td>{opcode.data.description}</td>
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+</Layout>
