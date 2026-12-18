@@ -29,13 +29,15 @@ tlwr Y B
 # 'hello world'
 ```
 
-The underlying data stays the same regardless of which 'type' the data is being treated as by the instruction. For example, it is possible to call instructions which expect an integer type on the above data even though it was previously being treated as a string. Instructions which interpret a stack as an integer ignore all but the top/first value in the stack, and treat the top/first value as the representative integer.
+The underlying data stays the same regardless of which 'type' the data is being treated as by the instruction. For example, it is possible to call instructions which expect an integer type on the above data even though it was previously being treated as a string. Instructions which interpret a stack as an integer ignore all but the top/first value in the stack, and treat the top/first value as the representative integer. Instructions which output a specific data type use the canonical representation of that type e.g. instructions which output an integer return a 1-length stack containing that integer.
 
 ```
 mov B "Hello World"
-iadd B 2 # integer add 2
+iadd A B 2
 
-# B contains "Jello World" (first value was incremented by 2)
+# A is (74)
+# B is still "Hello World"
+# reading B as integer is still 72
 ```
 
 ## Types

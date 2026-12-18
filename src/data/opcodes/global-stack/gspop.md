@@ -9,4 +9,6 @@ operands:
       write: true
 ---
 
+If the global stack is empty, [crash](/crash).
+
 For more information, see [Global Stack](/global-stack).

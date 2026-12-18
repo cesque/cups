@@ -3,7 +3,7 @@ value: 4
 code: jneq
 name: Jump If Not Equal
 category: jump
-description: Jump to address A if B != C
+description: Set PC to A if B != C
 operands:
     - type: integer
       write: false

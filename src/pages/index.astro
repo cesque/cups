@@ -36,12 +36,14 @@ const categoryNames: Record<OpCodeCategory, string> = {
     <h2>Documentation</h2>
 
     <ul>
+        <li><a href="/architecture">Architecture</a></li>
         <li><a href="/registers">Registers</a></li>
         <li><a href="/flags">Flags</a></li>
         <li><a href="/addressing-modes">Addressing modes</a></li>
         <li><a href="/polymorphism">Polymorphism</a></li>
-        <li><a href="/labels">Labels (todo)</a></li>
-        <li><a href="/global-stack">Global Stack (todo)</a></li>
+        <li><a href="/global-stack">Global Stack</a></li>
+        <li><a href="/crash">Crash</a></li>
+        <li><a href="/terminology">Terminology</a></li>
     </ul>
 
     <h2>Instructions</h2>
@@ -53,9 +55,10 @@ const categoryNames: Record<OpCodeCategory, string> = {
                 const keys = Object.keys(categoryNames)
                 return keys.indexOf(a[0]) - keys.indexOf(b[0])
             })
-            .map(([key, opcodes]) => {
-                const sorted = [...opcodes]
-                sorted.sort((a, b) => a.data.value - b.data.value)
+            .map(([key, group]) => {
+                if (!group) return
+
+                const sorted = group.toSorted((a, b) => a.data.value - b.data.value)
 
                 return <>
                     <h3>{categoryNames[key as OpCodeCategory]}</h3>

@@ -12,3 +12,5 @@ operands:
     - type: integer
       write: false
 ---
+
+Division by 0 will [crash](/crash).

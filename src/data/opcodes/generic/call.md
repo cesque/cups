@@ -3,7 +3,7 @@ value: 4
 code: call
 name: Call
 category: generic
-description: Push A to PC
+description: Increment PC, then push A to PC
 operands:
     - type: integer
       write: false

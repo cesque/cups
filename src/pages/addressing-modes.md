@@ -6,12 +6,12 @@ layout: ../layouts/Layout.astro
 
 CUPS has multiple addressing modes:
 
-| Name | Mnemonic | Description | Example |
-| --- | --- | --- | --- |
-| Immediate | I | A constant value | `3` |
-| Absolute | A | The value at a given address | `@1000` |
-| Register | R | The value in a given register | `a` |
-| Register-absolute | X | The value at the addess stored in the given register | `@a` |
+| Name | Mnemonic | Value | Description | Example |
+| --- | --- | --- | --- | --- |
+| Immediate | I | 1 | A constant value | `3` |
+| Absolute | A | 2 | The value at a given address | `@1000` |
+| Register | R | 3 |  The value in a given register | `a` |
+| Register-absolute | X | 4 | The value at the address stored in the given register | `@a` |
 
 ## Immediate addressing mode
 
@@ -87,13 +87,13 @@ mov @offset 3
 data_start: 0 0 0
 ```
 
-After this code runs, the 3 memory addresses following the label `data_start` will contain `1 2 3`. The `mov` instructions write to the address contained at the memory address labelled by `offset`, which is incremented after each write by the `iinc` instruction.
+After this code runs, the 3 memory addresses at the label `data_start` will contain `1 2 3`. The `mov` instructions write to the address contained at the memory address labelled by `offset`, which is incremented after each write by the `iinc` instruction.
 
 ## Register addressing mode
 
 ### Read
 
-The **Absolute** addressing mode fetches the value in a given register.
+The **Register** addressing mode fetches the value in a given register.
 
 ```
 gspush A # pushes the value stored in register A to the global stack
@@ -125,7 +125,7 @@ some_data: 123
 
 ### Write
 
-Writing to a value with **Register** addressing mode writes a value to the address contained in the associated register.
+Writing to a value with **Register-absolute** addressing mode writes a value to the address contained in the associated register.
 
 ```
 mov A data_start
@@ -138,4 +138,4 @@ mov @A 3
 data_start: 0 0 0
 ```
 
-After this code runs, the 3 memory addresses following the label `data_start` will contain `1 2 3`. The `mov` instructions write to the address contained in register A, which is incremented after each write by the `iinc` instruction. This example works the same as the example for the Absolute addressing mode above, but stores the pointer in an address rather than in a memory address.
+After this code runs, the 3 memory addresses at the label `data_start` will contain `1 2 3`. The `mov` instructions write to the address contained in register A, which is incremented after each write by the `iinc` instruction. This example works the same as the example for the Absolute addressing mode above, but stores the pointer in an register rather than in a memory address.
