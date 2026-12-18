@@ -1,5 +1,5 @@
 ---
-value: 1
+value: 4001
 code: fclearz
 name: Clear Zero Flag
 category: flag

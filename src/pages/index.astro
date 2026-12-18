@@ -1,66 +1,124 @@
 ---
 import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
-import type { OpCodeCategory } from '@/types/OpCode'
+import type { OpCode, OpCodeCategory } from '@/types/OpCode'
 import CallSignature from '@/components/CallSignature.astro'
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 
-const opcodes = await getCollection('opcodes')
+const opcodes = await getCollection("opcodes")
 
-const grouped = Object.groupBy(opcodes, opcode => {
+const grouped = Object.groupBy(opcodes, (opcode) => {
     return opcode.data.category
-})
+});
 
 const categoryNames: Record<OpCodeCategory, string> = {
-    generic: 'Generic',
-    'global-stack': 'Global Stack',
-    flag: 'Flag',
-    jump: 'Jump',
-    integer: 'Integer',
+    generic: "Generic",
+    "global-stack": "Global Stack",
+    flag: "Flag",
+    jump: "Jump",
+    integer: "Integer",
+};
+
+const seenValues = new Set<number>()
+const duplicateValues = new Set<number>()
+for (const opcode of opcodes) {
+    if (seenValues.has(opcode.data.value)) {
+        duplicateValues.add(opcode.data.value)
+    }
+
+    seenValues.add(opcode.data.value)
 }
+
+const duplicateValueInstructionsMap = new Map<number, OpCode[]>()
+
+for (const opcode of opcodes) {
+    if (duplicateValues.has(opcode.data.value)) {
+        if (!duplicateValueInstructionsMap.has(opcode.data.value)) {
+            duplicateValueInstructionsMap.set(opcode.data.value, [])
+        }
+
+        duplicateValueInstructionsMap.get(opcode.data.value)?.push(opcode.data)
+    }
+}
+
+
 ---
 
 <Layout>
-	<h1>CUPS Specification</h1>
+    <h1>CUPS Specification</h1>
 
     <p>
         <b>CUPS</b> (CPU architecture with Unbounded Per-address Stacks) is a
         fictional CPU architecture, wherein every memory address (as well as
         registers) contains not just a single numerical value, but instead a
-        fully unbounded stack. Documented here is the specification for CUPS
-        as well as additional information about its implementation and design.
+        fully unbounded stack. Documented here is the specification for CUPS as
+        well as additional information about its implementation and design.
     </p>
 
     <h2>Documentation</h2>
 
     <ul>
-        <li><a href="/architecture">Architecture</a></li>
-        <li><a href="/registers">Registers</a></li>
-        <li><a href="/flags">Flags</a></li>
-        <li><a href="/addressing-modes">Addressing modes</a></li>
-        <li><a href="/polymorphism">Polymorphism</a></li>
-        <li><a href="/global-stack">Global Stack</a></li>
-        <li><a href="/crash">Crash</a></li>
-        <li><a href="/terminology">Terminology</a></li>
+        <li>
+            <a href="/architecture">Architecture</a>
+        </li>
+        <li>
+            <a href="/registers">Registers</a>
+        </li>
+        <li>
+            <a href="/flags">Flags</a>
+        </li>
+        <li>
+            <a href="/addressing-modes">Addressing modes</a>
+        </li>
+        <li>
+            <a href="/polymorphism">Polymorphism</a>
+        </li>
+        <li>
+            <a href="/global-stack">Global Stack</a>
+        </li>
+        <li>
+            <a href="/crash">Crash</a>
+        </li>
+        <li>
+            <a href="/terminology">Terminology</a>
+        </li>
     </ul>
 
     <h2>Instructions</h2>
 
-    {
-        Object.entries(grouped)
-            .toSorted((a, b) => {
-                // sort groups by their order in `categoryNames`
-                const keys = Object.keys(categoryNames)
-                return keys.indexOf(a[0]) - keys.indexOf(b[0])
-            })
-            .map(([key, group]) => {
-                if (!group) return
+    {duplicateValueInstructionsMap.size > 0 && (
+        <>
+            <p style="color: red">
+                Warning! Duplicate instruction IDs detected:
+            </p>
+            <ul>
+                {[...duplicateValueInstructionsMap.entries()]
+                    .toSorted(([a], [b]) => a - b)
+                    .map(([value, instructions]) => (
+                        <li>
+                            {value}: {instructions.map((op) => `${op.code.toUpperCase()} (${op.name})`).join(', ')}
+                        </li>
+                    ))}
+            </ul>
+        </>
+    )}
 
-                const sorted = group.toSorted((a, b) => a.data.value - b.data.value)
+    {Object.entries(grouped)
+        .toSorted((a, b) => {
+            const keys = Object.keys(categoryNames);
+            return keys.indexOf(a[0]) - keys.indexOf(b[0]);
+        })
+        .map(([key, group]) => {
+            if (!group) return;
 
-                return <>
+            const sorted = group.toSorted(
+                (a, b) => a.data.value - b.data.value,
+            );
+
+            return (
+                <>
                     <h3>{categoryNames[key as OpCodeCategory]}</h3>
 
                     <table>
@@ -72,21 +130,31 @@ const categoryNames: Record<OpCodeCategory, string> = {
                                 <th>Description</th>
                             </tr>
                         </thead>
-                        
+
                         <tbody>
-                        {
-                            sorted.map(opcode => {
-                                return <tr>
-                                    <th><a href={`/opcodes/${opcode.data.code}`}>{opcode.data.code.toUpperCase()}</a></th>
-                                    <td><CallSignature opcode={opcode.data} /></td>
-                                    <td>{opcode.data.name}</td>
-                                    <td>{opcode.data.description}</td>
-                                </tr>
-                            })
-                        }
+                            {sorted.map((opcode) => {
+                                return (
+                                    <tr>
+                                        <th>
+                                            <a
+                                                href={`/opcodes/${opcode.data.code}`}
+                                            >
+                                                {opcode.data.code.toUpperCase()}
+                                            </a>
+                                        </th>
+                                        <td>
+                                            <CallSignature
+                                                opcode={opcode.data}
+                                            />
+                                        </td>
+                                        <td>{opcode.data.name}</td>
+                                        <td>{opcode.data.description}</td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </>
-            })
-    }
+            );
+        })}
 </Layout>

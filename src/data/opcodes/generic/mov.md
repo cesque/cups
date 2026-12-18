@@ -1,5 +1,5 @@
 ---
-value: 3
+value: 1
 code: mov
 name: Move
 category: generic

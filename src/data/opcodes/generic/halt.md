@@ -1,5 +1,5 @@
 ---
-value: 1
+value: 6
 code: halt
 name: Halt
 category: generic

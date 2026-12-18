@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 2010
 code: jnz
 name: Jump If Not Zero
 category: jump

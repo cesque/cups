@@ -1,5 +1,5 @@
 ---
-value: 6
+value: 3000
 code: gspush
 name: Push to Global Stack
 category: global-stack

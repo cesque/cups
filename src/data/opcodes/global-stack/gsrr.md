@@ -1,5 +1,5 @@
 ---
-value: 8
+value: 3003
 code: gsrr
 name: Restore Registers from Global Stack
 category: global-stack

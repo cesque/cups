@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 2001
 code: jeq
 name: Jump If Equal
 category: jump

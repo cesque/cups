@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 1008
 code: iinc
 name: Increment
 category: integer

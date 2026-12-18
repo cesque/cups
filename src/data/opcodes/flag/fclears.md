@@ -1,5 +1,5 @@
 ---
-value: 1
+value: 4002
 code: fclears
 name: Clear Sign Flag
 category: flag

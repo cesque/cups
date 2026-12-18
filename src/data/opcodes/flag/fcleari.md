@@ -1,5 +1,5 @@
 ---
-value: 1
+value: 4003
 code: fcleari
 name: Clear Interrupt Flag
 category: flag

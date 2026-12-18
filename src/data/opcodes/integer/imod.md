@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 1006
 code: imod
 name: Modulo
 category: integer

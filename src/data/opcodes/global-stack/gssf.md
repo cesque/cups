@@ -1,5 +1,5 @@
 ---
-value: 8
+value: 3006
 code: gssf
 name: Store Flags to Global Stack
 category: global-stack

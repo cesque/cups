@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 1000
 code: iadd
 name: Add
 category: integer

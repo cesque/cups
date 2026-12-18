@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 1001
 code: isub
 name: Subtract
 category: integer

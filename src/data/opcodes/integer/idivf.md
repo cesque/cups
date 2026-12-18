@@ -1,5 +1,5 @@
 ---
-value: 4
+value: 1004
 code: idivf
 name: Divide and Floor
 category: integer
