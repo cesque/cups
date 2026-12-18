@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import type { OpCodeCategory } from '@/types/OpCode'
+import CallSignature from '@/components/CallSignature.astro'
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -14,9 +15,10 @@ const grouped = Object.groupBy(opcodes, opcode => {
 
 const categoryNames: Record<OpCodeCategory, string> = {
     generic: 'Generic',
+    'global-stack': 'Global Stack',
+    flag: 'Flag',
     jump: 'Jump',
     integer: 'Integer',
-    'global-stack': 'Global Stack',
 }
 ---
 
@@ -34,32 +36,54 @@ const categoryNames: Record<OpCodeCategory, string> = {
     <h2>Documentation</h2>
 
     <ul>
+        <li><a href="/registers">Registers (todo)</a></li>
+        <li><a href="/flags">Flags (todo)</a></li>
         <li><a href="/addressing-modes">Addressing modes</a></li>
         <li><a href="/polymorphism">Polymorphism</a></li>
         <li><a href="/labels">Labels (todo)</a></li>
+        <li><a href="/global-stack">Global Stack (todo)</a></li>
     </ul>
 
     <h2>Instructions</h2>
 
     {
-        Object.entries(grouped).map(([key, opcodes]) => {
-            const sorted = [...opcodes]
-            sorted.sort((a, b) => a.data.value - b.data.value)
+        Object.entries(grouped)
+            .toSorted((a, b) => {
+                // sort groups by their order in `categoryNames`
+                const keys = Object.keys(categoryNames)
+                return keys.indexOf(a[0]) - keys.indexOf(b[0])
+            })
+            .map(([key, opcodes]) => {
+                const sorted = [...opcodes]
+                sorted.sort((a, b) => a.data.value - b.data.value)
 
-            return <>
-                <h3>{categoryNames[key as OpCodeCategory]}</h3>
-                <table>
-                    {
-                        sorted.map(opcode => {
-                            return <tr>
-                                <th><a href={`/opcodes/${opcode.data.code}`}>{opcode.data.code.toUpperCase()}</a></th>
-                                <td>{opcode.data.name}</td>
-                                <td>{opcode.data.description}</td>
+                return <>
+                    <h3>{categoryNames[key as OpCodeCategory]}</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Call signature</th>
+                                <th>Name</th>
+                                <th>Description</th>
                             </tr>
-                        })
-                    }
-                </table>
-            </>
-        })
+                        </thead>
+                        
+                        <tbody>
+                        {
+                            sorted.map(opcode => {
+                                return <tr>
+                                    <th><a href={`/opcodes/${opcode.data.code}`}>{opcode.data.code.toUpperCase()}</a></th>
+                                    <td><CallSignature opcode={opcode.data} /></td>
+                                    <td>{opcode.data.name}</td>
+                                    <td>{opcode.data.description}</td>
+                                </tr>
+                            })
+                        }
+                        </tbody>
+                    </table>
+                </>
+            })
     }
 </Layout>

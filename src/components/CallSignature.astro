@@ -1,0 +1,33 @@
+---
+import type { OpCode, OperandTypeHint } from '@/types/OpCode'
+
+interface Props {
+    opcode: OpCode
+}
+
+const { opcode } = Astro.props
+
+const operandTypeMap: Record<OperandTypeHint, string> = {
+    integer: `+`,
+    string: `'`,
+    stack: `#`,
+    boolean: `=`,
+}
+
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+---
+<code style={{ whiteSpace: 'nowrap' }}>
+    {opcode.code}
+    {
+        opcode.operands.map((operand, index) => {
+            const argument = alphabet[index]
+
+            if (operand.write) {
+                return <span><u>{operandTypeMap[operand.type]}{argument}</u> </span>
+            } else {
+                return <span>{operandTypeMap[operand.type]}{argument} </span>
+            }
+        })
+    }
+</code>
+        

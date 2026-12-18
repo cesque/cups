@@ -1,18 +1,12 @@
 ---
 import type { OpCode, OperandTypeHint } from '@/types/OpCode'
+import CallSignature from './CallSignature.astro'
 
 interface Props {
     opcode: OpCode
 }
 
 const { opcode } = Astro.props
-
-const operandTypeMap: Record<OperandTypeHint, string> = {
-    integer: 'I',
-    string: 'S',
-    stack: '#',
-    boolean: 'B',
-}
 ---
 <table>
     <tr>
@@ -30,18 +24,7 @@ const operandTypeMap: Record<OperandTypeHint, string> = {
     <tr>
         <th>Signature</th>
         <td>
-            <code>
-                {opcode.code}
-                {
-                    opcode.operands.map(operand => {
-                        if (operand.write) {
-                            return <><u>{operandTypeMap[operand.type]}</u> </>
-                        } else {
-                            return <>{operandTypeMap[operand.type]} </>
-                        }
-                    })
-                }
-            </code>
+            <CallSignature opcode={opcode} />
         </td>
     </tr>
 <table>

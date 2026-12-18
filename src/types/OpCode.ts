@@ -1,6 +1,6 @@
 export type OperandTypeHint = 'integer' | 'string' | 'stack' | 'boolean'
 
-export type OpCodeCategory = 'generic' | 'global-stack' | 'integer' | 'jump'
+export type OpCodeCategory = 'generic' | 'global-stack' | 'integer' | 'jump' | 'flag'
 
 export type OpCode = {
     category: OpCodeCategory
