@@ -16,9 +16,11 @@ const grouped = Object.groupBy(opcodes, (opcode) => {
 const categoryNames: Record<OpCodeCategory, string> = {
     generic: "Generic",
     "global-stack": "Global Stack",
+    stack: "Stack",
     flag: "Flag",
     jump: "Jump",
     integer: "Integer",
+    bitwise: "Bitwise",
 };
 
 const seenValues = new Set<number>()

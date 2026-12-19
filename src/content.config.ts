@@ -3,7 +3,7 @@ import { glob, file } from 'astro/loaders'
 import type { OpCodeCategory, OperandTypeHint } from './types/OpCode'
 
 const typeHintSchema: z.ZodType<OperandTypeHint> = z.enum(['integer', 'string', 'stack', 'boolean'])
-const categorySchema: z.ZodType<OpCodeCategory> = z.enum(['generic', 'integer', 'jump', 'global-stack', 'flag'])
+const categorySchema: z.ZodType<OpCodeCategory> = z.enum(['generic', 'integer', 'jump', 'global-stack', 'stack', 'flag', 'bitwise'])
 
 
 const opcodes = defineCollection({
