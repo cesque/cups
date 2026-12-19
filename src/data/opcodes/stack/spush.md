@@ -1,5 +1,5 @@
 ---
-value: 6000
+value: 600
 code: spush
 name: Push
 category: stack

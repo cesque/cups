@@ -17,7 +17,7 @@ const operandTypeMap: Record<OperandTypeHint, string> = {
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 ---
 <code style={{ whiteSpace: 'nowrap' }}>
-    {opcode.code}
+    {opcode.code}{" "}
     {
         opcode.operands.map((operand, index) => {
             const argument = alphabet[index]

@@ -1,5 +1,5 @@
 ---
-value: 3001
+value: 301
 code: gspop
 name: Pop from Global Stack
 category: global-stack

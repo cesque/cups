@@ -1,5 +1,5 @@
 ---
-value: 2009
+value: 209
 code: jzr
 name: Jump If Zero
 category: jump

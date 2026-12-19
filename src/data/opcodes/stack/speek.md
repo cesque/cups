@@ -1,5 +1,5 @@
 ---
-value: 6003
+value: 603
 code: speek
 name: Peek
 category: stack

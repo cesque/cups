@@ -1,5 +1,5 @@
 ---
-value: 1003
+value: 103
 code: idivr
 name: Divide and Round
 category: integer

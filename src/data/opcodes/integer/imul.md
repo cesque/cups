@@ -1,5 +1,5 @@
 ---
-value: 1002
+value: 102
 code: imul
 name: Multiply
 category: integer

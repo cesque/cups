@@ -1,5 +1,5 @@
 ---
-value: 2002
+value: 202
 code: jneq
 name: Jump If Not Equal
 category: jump

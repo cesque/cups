@@ -1,5 +1,5 @@
 ---
-value: 2008
+value: 208
 code: jneg
 name: Jump If Negative
 category: jump

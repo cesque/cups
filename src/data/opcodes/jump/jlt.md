@@ -1,5 +1,5 @@
 ---
-value: 2005
+value: 205
 code: jlt
 name: Jump If Less Than
 category: jump

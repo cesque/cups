@@ -1,5 +1,5 @@
 ---
-value: 2003
+value: 203
 code: jgt
 name: Jump If Greater Than
 category: jump

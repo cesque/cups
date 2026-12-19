@@ -1,5 +1,5 @@
 ---
-value: 1005
+value: 105
 code: idivc
 name: Divide and Ceil
 category: integer

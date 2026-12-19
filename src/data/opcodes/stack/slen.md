@@ -1,5 +1,5 @@
 ---
-value: 6002
+value: 602
 code: slen
 name: Length
 category: stack

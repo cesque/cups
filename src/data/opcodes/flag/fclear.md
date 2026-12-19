@@ -1,5 +1,5 @@
 ---
-value: 4000
+value: 400
 code: fclear
 name: Clear Flags
 category: flag

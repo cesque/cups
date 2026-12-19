@@ -1,5 +1,5 @@
 ---
-value: 6006
+value: 606
 code: sreverse
 name: Reverse
 category: stack

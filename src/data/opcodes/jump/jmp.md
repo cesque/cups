@@ -1,5 +1,5 @@
 ---
-value: 2000
+value: 200
 code: jmp
 name: Jump
 category: jump

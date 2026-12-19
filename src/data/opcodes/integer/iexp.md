@@ -1,5 +1,5 @@
 ---
-value: 1007
+value: 107
 code: iexp
 name: Exponent
 category: integer

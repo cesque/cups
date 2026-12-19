@@ -1,5 +1,5 @@
 ---
-value: 6005
+value: 605
 code: sconcat
 name: Concatenate
 category: stack

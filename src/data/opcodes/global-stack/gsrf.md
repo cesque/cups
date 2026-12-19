@@ -1,5 +1,5 @@
 ---
-value: 3004
+value: 304
 code: gsrf
 name: Restore Flags from Global Stack
 category: global-stack

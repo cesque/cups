@@ -1,5 +1,5 @@
 ---
-value: 3005
+value: 305
 code: gssr
 name: Store Registers to Global Stack
 category: global-stack

@@ -1,5 +1,5 @@
 ---
-value: 3002
+value: 302
 code: gslen
 name: Get length of Global Stack
 category: global-stack

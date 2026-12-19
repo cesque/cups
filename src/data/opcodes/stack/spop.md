@@ -1,5 +1,5 @@
 ---
-value: 6001
+value: 601
 code: spop
 name: Pop
 category: stack

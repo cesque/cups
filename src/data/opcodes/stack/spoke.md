@@ -1,5 +1,5 @@
 ---
-value: 6004
+value: 604
 code: spoke
 name: Poke
 category: stack
